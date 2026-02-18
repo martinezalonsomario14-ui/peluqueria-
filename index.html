@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peluquería Martínez | Badalona</title>
+    <!-- Fuentes modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* Barra de navegación */
+        .navbar {
+            background: linear-gradient(90deg, #ff6f61, #ff9a8b);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover {
+            color: #333;
+            transform: scale(1.1);
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 5%;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px black;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff6f61;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            margin: 5px;
+        }
+        .btn:hover {
+            background-color: transparent;
+            border-color: #ff6f61;
+            color: #ff6f61;
+        }
+        .btn-estructura {
+            background: #4ECDC4;
+            border-color: #4ECDC4;
+        }
+        .btn-estructura:hover {
+            background: transparent;
+            color: #4ECDC4;
+            border-color: #4ECDC4;
+        }
+        /* Sección de ofertas */
+        .ofertas {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+        .ofertas h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff6f61;
+        }
+        .ofertas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .oferta-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .oferta-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 111, 97, 0.2);
+        }
+        .oferta-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .precio {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff6f61;
+            margin: 1rem 0;
+        }
+        .precio span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #999;
+        }
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 35px;
+            line-height: 70px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+        /* Sección de estructura (donde va el botón especial) */
+        .estructura-section {
+            text-align: center;
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .estructura-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .estructura-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        /* Mapa y contacto */
+        .contacto-mapa {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 4rem 5%;
+            background: white;
+        }
+        .info-contacto {
+            padding: 2rem;
+        }
+        .info-contacto h2 {
+            font-size: 2rem;
+            color: #ff6f61;
+            margin-bottom: 1.5rem;
+        }
+        .info-contacto p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+        .botones-contacto {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .btn-contacto {
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+        .btn-ig {
+            background: linear-gradient(45deg, #405DE6, #833AB4, #E4405F);
+            color: white;
+        }
+        .btn-tel {
+            background: #4ECDC4;
+            color: white;
+        }
+        .mapa {
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* Calendario */
+        .calendario {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+            text-align: center;
+        }
+        .calendario h2 {
+            font-size: 2.5rem;
+            color: #ff6f61;
+            margin-bottom: 2rem;
+        }
+        .calendario iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .contacto-mapa {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="logo">Peluquería Martínez</div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#estructura">Estructura</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#reservas">Reservas</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <h1>Peluquería Martínez</h1>
+        <p>En el corazón de Badalona. Tu estilo, nuestra pasión.</p>
+        <a href="#reservas" class="btn">📅 Reserva tu cita</a>
+        <a href="#estructura" class="btn btn-estructura">📋 Ver estructura de precios</a>
+    </section>
+
+    <!-- OFERTAS -->
+    <section id="ofertas" class="ofertas">
+        <h2>🔥 Ofertas Especiales 🔥</h2>
+        <div class="ofertas-grid">
+            <div class="oferta-card">
+                <h3>Corte + Peinado</h3>
+                <p class="precio">35€ <span>en lugar de 45€</span></p>
+                <a href="#reservas" class="btn">Reservar</a>
+            </div>
+            <div class="oferta-card">
+                <h3>Tinte + Corte</h3>
+                <p class="precio">55€ <span>en lugar de 70€</span></p>
+                <a href="#reservas" class="btn">Reservar</a>
+            </div>
+            <div class="oferta-card">
+                <h3>Alisado Progresivo</h3>
+                <p class="precio">89€ <span>en lugar de 120€</span></p>
+                <a href="#reservas" class="btn">Reservar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN ESTRUCTURA (BOTÓN QUE ENLAZA A LA IMAGEN) -->
+    <section id="estructura" class="estructura-section">
+        <h2>📋 Estructura de Precios</h2>
+        <p>Haz clic en el botón para ver nuestra tabla de precios y servicios detallados.</p>
+        <a href="publi 3.png" target="_blank" class="btn btn-estructura" style="font-size: 1.3rem; padding: 15px 40px;">
+            🔍 Ver estructura completa
+        </a>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">(Se abrirá en una nueva pestaña)</p>
+    </section>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/34222222222" class="whatsapp-float" target="_blank">📱</a>
+
+    <!-- CONTACTO Y MAPA -->
+    <section id="contacto" class="contacto-mapa">
+        <div class="info-contacto">
+            <h2>📍 Visítanos</h2>
+            <p><strong>Dirección:</strong> Carrer del Mar, 123, Badalona</p>
+            <p><strong>Teléfono:</strong> 222 222 222</p>
+            <p><strong>Email:</strong> info@peluqueriamartinez.com</p>
+            <p><strong>Horario:</strong> Lunes a Viernes 9:00-20:00 | Sábados 9:00-14:00</p>
+            
+            <div class="botones-contacto">
+                <a href="https://wa.me/34222222222" class="btn-contacto btn-wa">📲 WhatsApp</a>
+                <a href="tel:222222222" class="btn-contacto btn-tel">📞 Llamar</a>
+                <a href="https://instagram.com/peluqueriamartinez" class="btn-contacto btn-ig">📸 Instagram</a>
+            </div>
+        </div>
+        <div class="mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d23942.123456789!2d2.245678!3d41.456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4b2c3d4e5f678%3A0x1234567890abcdef!2sBadalona!5e0!3m2!1ses!2ses!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- CALENDARIO DE RESERVAS -->
+    <section id="reservas" class="calendario">
+        <h2>📅 Reserva tu cita online</h2>
+        <p>Elige el día y la hora que mejor te venga. Te confirmaremos automáticamente.</p>
+        <iframe src="https://calendly.com/tu-usuario-peluqueria/30min"></iframe>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Peluquería Martínez - Todos los derechos reservados - Badalona</p>
+    </footer>
+</body>
+</html>
